@@ -1,0 +1,60 @@
+# 二进制文件
+bin/
+*.exe
+*.exe~
+*.dll
+*.so
+*.dylib
+
+# 测试二进制文件
+*.test
+
+# 覆盖率文件
+*.out
+coverage.html
+
+# 依赖目录
+vendor/
+
+# IDE 文件
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# 操作系统文件
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+ehthumbs.db
+Thumbs.db
+
+# 日志文件
+*.log
+logs/
+
+# 环境变量文件
+.env
+.env.local
+.env.production
+
+# 临时文件
+tmp/
+temp/
+
+# Docker 相关
+.dockerignore
+
+# 构建产物
+build/
+dist/
+
+# 数据库文件
+*.db
+*.sqlite
+
+# 缓存文件
+.cache/ 

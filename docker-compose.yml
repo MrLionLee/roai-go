@@ -1,0 +1,67 @@
+version: '3.8'
+
+services:
+  # Shopify Go 服务
+  shopify-app:
+    build: .
+    ports:
+      - "8080:8080"
+    environment:
+      # Shopify 配置 (请根据实际情况修改)
+      - SHOPIFY_API_KEY=${SHOPIFY_API_KEY}
+      - SHOPIFY_API_SECRET=${SHOPIFY_API_SECRET}
+      - SHOPIFY_REDIRECT_URL=${SHOPIFY_REDIRECT_URL:-http://localhost:8080/api/v1/shopify/callback}
+      - SHOPIFY_SCOPE=${SHOPIFY_SCOPE:-read_products,read_orders,write_products}
+      
+      # 服务器配置
+      - SERVER_PORT=8080
+      - SERVER_HOST=0.0.0.0
+      
+      # 日志配置
+      - LOG_LEVEL=${LOG_LEVEL:-info}
+    volumes:
+      # 挂载源代码，用于开发时的热重载
+      - .:/app
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "wget", "--no-verbose", "--tries=1", "--spider", "http://localhost:8080/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 40s
+
+  # 可选：PostgreSQL 数据库 (用于存储访问令牌)
+  postgres:
+    image: postgres:15-alpine
+    environment:
+      - POSTGRES_DB=${DB_NAME:-shopify_app}
+      - POSTGRES_USER=${DB_USER:-postgres}
+      - POSTGRES_PASSWORD=${DB_PASSWORD:-password}
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${DB_USER:-postgres}"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  # 可选：Redis 缓存 (用于会话存储)
+  redis:
+    image: redis:7-alpine
+    ports:
+      - "6379:6379"
+    volumes:
+      - redis_data:/data
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+volumes:
+  postgres_data:
+  redis_data: 
