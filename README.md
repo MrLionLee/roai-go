@@ -1,5 +1,7 @@
 # Shopify Go 服务
 
+[![License: MITNC-1.0](https://img.shields.io/badge/License-MITNC--1.0-red.svg)](https://github.com/the-shop/mitnc/blob/main/LICENSE)
+
 基于 [go-shopify](https://github.com/bold-commerce/go-shopify) 库构建的 Shopify Go 服务，提供完整的 Shopify API 集成功能。
 
 ## 功能特性
@@ -242,7 +244,7 @@ export SERVER_PORT=8080
 
 ## 许可证
 
-MIT License
+[MITNC-1.0（MIT + NO CLAUDE）](LICENSE)
 
 ## 贡献
 
